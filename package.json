@@ -1,0 +1,13 @@
+{
+  "name": "lipe-mcpe",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node bot.js",
+    "test": "node --test teste.js",
+    "testar": "node bot.js --test"
+  },
+  "dependencies": {
+    "prismarine-bedrock": "https://codeload.github.com/deepslate-bedrock/prismarine-bedrock/tar.gz/refs/heads/main"
+  }
+}
