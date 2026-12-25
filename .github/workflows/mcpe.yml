@@ -62,3 +62,9 @@ jobs:
       - name: Verificar biblioteca Bedrock
         run: |
           node -e "require('node:assert').equal(typeof require('prismarine-bedrock').createBot, 'function')"
+          
+      - name: Verificar versões Bedrock disponíveis
+        run: |
+          node -e "console.log(require('minecraft-data').versions.bedrock)"
+          node -e "console.log('Dados 26.71.1:', !!require('minecraft-data')('bedrock_26.71.1'))"
+
