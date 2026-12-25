@@ -38,15 +38,12 @@ jobs:
           package-manager-cache: false
       - run: npm test
       - run: npm install --no-fund --no-audit
+      - name: Diagnosticar dependências
+        run: |
+          node -v
+          npm -v
+          npm ls prismarine-bedrock minecraft-data bedrock-protocol || true
+          npm outdated || true
       - name: Verificar biblioteca Bedrock
         run: node -e "require('node:assert').equal(typeof require('prismarine-bedrock').createBot, 'function')"
       - name: Conectar ao servidor selecionado
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          MC_HOST: ${{ inputs.servidor || vars.MC_HOST }}
-          MC_PORT: ${{ inputs.porta || vars.MC_PORT }}
-          MC_USERNAME: ${{ inputs.nick || vars.MC_USERNAME }}
-          MC_VERSION: ${{ inputs.versao || vars.MC_VERSION }}
-          MODO: ${{ inputs.modo }}
-        run: |
-          if [ "$MODO" = executar ]; then npm start; else npm run testar; fi
