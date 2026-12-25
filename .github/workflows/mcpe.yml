@@ -1,0 +1,52 @@
+name: Bot MCPE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      servidor:
+        description: Endereço Bedrock sem porta (ou use MC_HOST)
+        type: string
+      porta:
+        description: Porta UDP (padrão 19132)
+        type: string
+      nick:
+        description: Nick offline (padrão LIPE_BOT)
+        type: string
+      versao:
+        description: Versão Bedrock opcional
+        type: string
+      modo:
+        type: choice
+        options: [testar, executar]
+        default: testar
+permissions:
+  contents: read
+jobs:
+  bedrock:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mcpe-${{ github.event_name }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm test
+      - run: npm install --no-fund --no-audit
+      - name: Verificar biblioteca Bedrock
+        run: node -e "require('node:assert').equal(typeof require('prismarine-bedrock').createBot, 'function')"
+      - name: Conectar ao servidor selecionado
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MC_HOST: ${{ inputs.servidor || vars.MC_HOST }}
+          MC_PORT: ${{ inputs.porta || vars.MC_PORT }}
+          MC_USERNAME: ${{ inputs.nick || vars.MC_USERNAME }}
+          MC_VERSION: ${{ inputs.versao || vars.MC_VERSION }}
+          MODO: ${{ inputs.modo }}
+        run: |
+          if [ "$MODO" = executar ]; then npm start; else npm run testar; fi
