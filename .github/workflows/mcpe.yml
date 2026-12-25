@@ -4,15 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: read
-  name: Bot MCPE
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
     inputs:
       servidor:
         description: Endereço do servidor Bedrock
@@ -38,6 +29,8 @@ on:
           - executar
         default: testar
 
+permissions:
+  contents: read
 
 jobs:
   bedrock:
