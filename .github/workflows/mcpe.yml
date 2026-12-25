@@ -7,6 +7,37 @@ on:
 
 permissions:
   contents: read
+  name: Bot MCPE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      servidor:
+        description: Endereço do servidor Bedrock
+        type: string
+        default: paulinhaelipe.aternos.me
+      porta:
+        description: Porta UDP
+        type: string
+        default: '19132'
+      nick:
+        description: Nome do bot
+        type: string
+        default: LIPE_BOT
+      versao:
+        description: Versão do Minecraft Bedrock
+        type: string
+        default: ''
+      modo:
+        description: Modo de execução
+        type: choice
+        options:
+          - testar
+          - executar
+        default: testar
+
 
 jobs:
   bedrock:
